@@ -1,32 +1,38 @@
 [build-system]
-requires = ["setuptools>=64", "setuptools_scm>=8"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "PACKAGE"
 description = "DESCRIPTION"
-authors = [{name = "NAME", email = "EMAIL"}]
+authors = [{name = "NAME", email = "a@example.com"}]
 readme = { file = "README.md", content-type = "text/markdown" }
 dynamic = ["version"]
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 keywords = []
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Natural Language :: English",
 ]
 
 dependencies = [
 ]
 
-[project.optional-dependencies]
+[project.urls]
+"Homepage" = "https://github.com/MinishLab/PACKAGE"
+"Bug Reports" = "https://github.com/MinishLab/PACKAGE/issues"
+"Source" = "https://github.com/MinishLab/PACKAGE"
+
+[dependency-groups]
 dev = [
     "mypy>=1.0",
     "pre-commit>=3.0",
@@ -36,17 +42,8 @@ dev = [
     "ruff>=0.9.0",
 ]
 
-[project.urls]
-"Homepage" = "https://github.com/MinishLab/PACKAGE"
-"Bug Reports" = "https://github.com/MinishLab/PACKAGE/issues"
-"Source" = "https://github.com/MinishLab/PACKAGE"
-
 [tool.setuptools]
 packages = ["PACKAGE"]
-license-files = ["LICENSE*"]
-
-[tool.setuptools_scm]
-# can be empty if no extra settings are needed, presence enables setuptools_scm
 
 [tool.setuptools.dynamic]
 version = {attr = "PACKAGE.version.__version__"}
